@@ -7,11 +7,9 @@ import {
   TabPanels,
   Tabs,
 } from "@chakra-ui/react"
-import { useQueryClient } from "@tanstack/react-query"
 import { createFileRoute } from "@tanstack/react-router"
 import { Suspense } from "react"
 
-import type { UserPublic } from "../../../client"
 import Appearance from "../../../components/UserSettings/Appearance"
 import ChangePassword from "../../../components/UserSettings/ChangePassword"
 import DeleteAccount from "../../../components/UserSettings/DeleteAccount"
@@ -29,11 +27,6 @@ export const Route = createFileRoute("/_layout/$team/settings")({
 })
 
 function UserSettings() {
-  const queryClient = useQueryClient()
-  const currentUser = queryClient.getQueryData<UserPublic>(["currentUser"])
-  const finalTabs = currentUser?.is_superuser
-    ? tabsConfig.slice(0, 3)
-    : tabsConfig
 
   return (
     <Container maxW="full" p={12}>
@@ -42,12 +35,12 @@ function UserSettings() {
       </Heading>
       <Tabs variant="enclosed">
         <TabList>
-          {finalTabs.map((tab, index) => (
+          {tabsConfig.map((tab, index) => (
             <Tab key={index}>{tab.title}</Tab>
           ))}
         </TabList>
         <TabPanels>
-          {finalTabs.map((tab, index) => (
+          {tabsConfig.map((tab, index) => (
             <TabPanel key={index}>
               <Suspense>
                 <tab.component />

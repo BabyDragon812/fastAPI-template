@@ -7,6 +7,7 @@ import {
   FormLabel,
   Heading,
   Input,
+  Text,
 } from "@chakra-ui/react"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { createFileRoute, useNavigate } from "@tanstack/react-router"
@@ -54,66 +55,45 @@ function NewTeam() {
   }
 
   return (
-    <>
-      <Container maxW="full" p={12}>
-        <Heading size="md" textAlign={{ base: "center", md: "left" }}>
-          New Team
-        </Heading>
-        <Box as="form" onSubmit={handleSubmit(onSubmit)}>
-          <Box>
-            <Heading
-              size="sm"
-              textAlign={{ base: "center", md: "left" }}
-              mt={4}
-            >
-              Details
-            </Heading>
-            <FormLabel mt={2}>Name</FormLabel>
-            <FormControl isInvalid={!!errors.name}>
-              <Input
-                placeholder="Name"
-                width="auto"
-                minLength={3}
-                {...register("name", { required: "Name is required" })}
-              />
-              {errors.name && (
-                <FormErrorMessage>{errors.name.message}</FormErrorMessage>
-              )}
-            </FormControl>
-          </Box>
-          <Box>
-            <Heading
-              size="sm"
-              textAlign={{ base: "center", md: "left" }}
-              mt={4}
-            >
-              Plan
-            </Heading>
-            <FormLabel mt={2}>Pricing plan</FormLabel>
-            <Plans />
-          </Box>
-          <Box>
-            <Heading
-              size="sm"
-              textAlign={{ base: "center", md: "left" }}
-              mt={4}
-            >
-              Payment
-            </Heading>
-            <Button color="ui.defaultText" mt={2} mb={4}>
-              Add card
-            </Button>
-          </Box>
-          <Button
-            variant="primary"
-            my={4}
-            type="submit"
-            isLoading={isSubmitting}
-          >
-            Create Team
+    <Container maxW="full">
+      <Heading size="md" textAlign={{ base: "center", md: "left" }}>
+        New Team
+      </Heading>
+      <Box as="form" onSubmit={handleSubmit(onSubmit)} pt={10}>
+        <Box boxShadow="xs" px={8} py={4} borderRadius="lg" mb={8}>
+          <FormLabel fontWeight="bold" mb={4}>
+            Name
+          </FormLabel>
+          <FormControl isInvalid={!!errors.name}>
+            <Input
+              placeholder="Name"
+              width="auto"
+              minLength={3}
+              {...register("name", { required: "Name is required" })}
+            />
+            {errors.name && (
+              <FormErrorMessage>{errors.name.message}</FormErrorMessage>
+            )}
+          </FormControl>
+        </Box>
+        <Box boxShadow="xs" px={8} py={4} borderRadius="lg" mb={8}>
+          <Text fontWeight="bold" mb={4}>
+            Pricing Plan
+          </Text>
+          <Plans />
+        </Box>
+        <Box boxShadow="xs" px={8} py={4} borderRadius="lg" mb={8}>
+          <Text fontWeight="bold" mb={4}>
+            Payment
+          </Text>
+          <Button color="ui.defaultText" mt={2} mb={4}>
+            Add card
           </Button>
         </Box>
-      </Container>
-    </>
+        <Button variant="primary" my={4} type="submit" isLoading={isSubmitting}>
+          Create Team
+        </Button>
+      </Box>
+    </Container>
   )
 }
